@@ -1,7 +1,7 @@
 # v11 System Integrity Report
 
 - Status: PASS
-- Generated: 2026-11-28T08:26:38.136670+00:00
+- Generated: 2026-11-28T20:34:36.297112+00:00
 - Auto fix: True
 
 ## Repairs
