@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "id": "a3f3c928bf2d18a4",
-  "created_at": "2026-11-28T20:34:36.737758+00:00",
+  "id": "1938717f2bfd1248",
+  "created_at": "2026-11-29T07:57:43.960057+00:00",
   "project": "Daily cycle operating evidence",
   "country": "Indonesia",
   "stage": "unknown",
@@ -34,7 +34,7 @@
   },
   "tasks": [
     {
-      "id": "a3f3c928bf2d18a4-trade",
+      "id": "1938717f2bfd1248-trade",
       "role": "trade_lead",
       "role_label": "International trade lead",
       "title": "Verify customs, HS/tariff, payment terms, Incoterms, and logistics route.",
@@ -49,7 +49,7 @@
       "output": "internal_draft"
     },
     {
-      "id": "a3f3c928bf2d18a4-research",
+      "id": "1938717f2bfd1248-research",
       "role": "research_analyst",
       "role_label": "Research intelligence analyst",
       "title": "Collect government, procurement, academic, and library evidence; grade each source.",
@@ -64,7 +64,7 @@
       "output": "internal_draft"
     },
     {
-      "id": "a3f3c928bf2d18a4-investment",
+      "id": "1938717f2bfd1248-investment",
       "role": "investment_promotion_lead",
       "role_label": "Investment promotion lead",
       "title": "Map owner, developer, investor candidates, incentive policy, and project packaging gaps.",
@@ -78,7 +78,7 @@
       "output": "internal_draft"
     },
     {
-      "id": "a3f3c928bf2d18a4-video",
+      "id": "1938717f2bfd1248-video",
       "role": "video_media_producer",
       "role_label": "Video and media producer",
       "title": "Draft country-style video concept based on verified facts and comparable platform examples.",
@@ -92,7 +92,7 @@
       "output": "internal_draft"
     },
     {
-      "id": "a3f3c928bf2d18a4-pm",
+      "id": "1938717f2bfd1248-pm",
       "role": "project_manager",
       "role_label": "Project execution manager",
       "title": "Prepare meeting agenda, owner decision queue, deadlines, and next internal follow-up.",
@@ -107,7 +107,7 @@
       "output": "internal_draft"
     },
     {
-      "id": "a3f3c928bf2d18a4-risk",
+      "id": "1938717f2bfd1248-risk",
       "role": "risk_approval_officer",
       "role_label": "Risk and approval officer",
       "title": "Keep formal outreach, quotation, payment, contract, and public publishing blocked until approval.",
