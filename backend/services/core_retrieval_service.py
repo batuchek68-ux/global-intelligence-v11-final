@@ -103,6 +103,22 @@ def retrieve(text: str, n: int = 5, pool: int = 80, min_score: float = 0.30) -> 
         if col.count() == 0:
             return _fallback(text, n)
         res = col.query(query_texts=[text], n_results=min(pool, col.count()))
+        # 词法融合分（Hybrid Search）：只给命中查询"专有词"的文档加分，避免通用词让所有文档同分。
+        # 通用词表：国别/助词/泛词，不参与词法加分。
+        STOP = {"哈萨克斯坦", " Kazakhstan", "kazakhstan", "市场", "报告", "研究", "中国", "相关",
+                "情况", "分析", "资料", "项目", "的", "和", "与", "及", "在", "对", "一个"}
+        query_terms = set()
+        for seg in re.findall(r"[\u4e00-\u9fff]{2,}|[a-zA-Z]{4,}", text.lower()):
+            if seg in STOP or seg in query_terms:
+                continue
+            query_terms.add(seg)
+        # 长中文串切成 2-3 字词，捕捉"亚麻籽""买家"等
+        for seg in list(re.findall(r"[\u4e00-\u9fff]{4,}", text.lower())):
+            for size in (3, 2):
+                for i in range(len(seg) - size + 1):
+                    w = seg[i:i+size]
+                    if w not in STOP:
+                        query_terms.add(w)
         candidates = []
         # 标题关键词精确命中：短文档（买家线索/可行报告）块少，向量相似度竞争不过长文档，
         # 但用户按标题词查询时，标题精确命中应优先返回。
@@ -135,11 +151,25 @@ def retrieve(text: str, n: int = 5, pool: int = 80, min_score: float = 0.30) -> 
             sim = 1.0 - float(dist or 1.0)  # cosine space
             if sim < min_score:
                 continue
+            # 词法命中分：标题命中权重高于正文，限制上限避免喧宾夺主
+            title = str((meta or {}).get("title") or "").lower()
+            body = str(doc or "").lower()
+            lexical = 0.0
+            for w in query_terms:
+                if len(w) < 2:
+                    continue
+                if w in title:
+                    lexical += 0.012
+                elif w in body:
+                    lexical += 0.004
+            lexical = min(lexical, 0.15)
             candidates.append({
                 "text": doc,
                 "metadata": meta,
                 "distance": dist,
                 "similarity": round(sim, 4),
+                "lexical_boost": round(lexical, 4),
+                "final_score": round(sim + lexical, 4),
             })
         if not candidates:
             return {"ok": True, "results": [], "note": "no candidate above threshold", "index": "kb_core"}
@@ -152,7 +182,7 @@ def retrieve(text: str, n: int = 5, pool: int = 80, min_score: float = 0.30) -> 
                 c["rerank_score"] = round(float(s), 4)
             candidates.sort(key=lambda c: c["rerank_score"], reverse=True)
         else:
-            candidates.sort(key=lambda c: c["similarity"], reverse=True)
+            candidates.sort(key=lambda c: c.get("final_score", c["similarity"]), reverse=True)
         return {
             "ok": True,
             "results": candidates[:n],
