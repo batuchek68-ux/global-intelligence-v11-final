@@ -1,8 +1,69 @@
 from __future__ import annotations
 
+from dataclasses import asdict, dataclass
 from typing import Any
 
 from backend.intelligence.compliant_acquisition import CompliantCollectorAgent
+
+
+# ---- 查询模板策略（见 integration/QUERY_TEMPLATE_STRATEGY.md）-----------------
+# 一条查询只表达一个意图；同义词用 OR 展开，不用 AND 堆叠多个业务词。
+@dataclass(frozen=True)
+class QuerySpec:
+    text: str            # 业务表达式，不含 sourcelang/domain 等源专属语法
+    intent: str          # anchor | anchor_syn | tender | customs | investment | permit | attention
+    tier: int            # 0=锚定 1=同义 2=意图 3=源定向
+    target: str          # both | gdelt | rss
+    domains: tuple[str, ...] = ()
+
+    def to_dict(self) -> dict[str, Any]:
+        data = asdict(self)
+        data["domains"] = list(self.domains)
+        return data
+
+
+INTENT_SYNONYMS: dict[str, tuple[str, ...]] = {
+    "tender": ("tender", "procurement", "request for proposal", "EPC"),
+    "customs": ("customs", "tariff", "HS code", "import document"),
+    "investment": ("investment", "investor", "investment promotion"),
+    "permit": ("feasibility", "environmental impact", "EIA", "akimat"),
+    "attention": ("forum", "Telegram", "video"),
+}
+CORE_SYNONYMS: dict[str, tuple[str, ...]] = {
+    "port": ("port", "harbor", "terminal"),
+    "mine": ("mine", "mining", "quarry"),
+    "smelter": ("smelter", "smelting", "metallurgy"),
+}
+
+
+def _phrase(term: str) -> str:
+    """多词术语用引号保护，单词直接用；避免短语被拆成 AND。"""
+    return f'"{term}"' if " " in term else term
+
+
+def _or_terms(terms: tuple[str, ...]) -> str:
+    return " OR ".join(_phrase(t) for t in terms)
+
+
+def build_query_plan(country: str, raw_query: str) -> list[QuerySpec]:
+    """按 L0→L1→L2 生成查询计划，列表顺序即优先级（低 tier 优先）。"""
+    core = (raw_query or "").strip() or country
+    anchor = (core if country.lower() in core.lower()
+              else f"{country} {core}").strip()
+    plan: list[QuerySpec] = [QuerySpec(anchor, "anchor", 0, "both")]
+
+    for key, syns in CORE_SYNONYMS.items():
+        if key in core.lower():
+            plan.append(QuerySpec(
+                f"{country} ({_or_terms(syns)})", "anchor_syn", 1, "gdelt",
+            ))
+            break
+
+    for intent, syns in INTENT_SYNONYMS.items():
+        plan.append(QuerySpec(
+            f"({country}) AND ({_or_terms(syns)})", intent, 2, "gdelt",
+        ))
+    return plan
 
 
 def _contains_any(text: str, terms: list[str]) -> bool:
@@ -122,6 +183,9 @@ class EvidencePlannerAgent(BaseAgent):
         raw_query = query.strip() or country
         short_query = (raw_query if country.lower() in raw_query.lower()
                        else f"{country} {raw_query}").strip()
+        # 结构化查询计划：低 tier 优先、意图不混装。老字段继续保留以兼容
+        # 未升级的 collector 与验收脚本。
+        plan = build_query_plan(country, raw_query)
 
         return self._done(
             {
@@ -135,15 +199,8 @@ class EvidencePlannerAgent(BaseAgent):
                     "academic, patent, library, or standards source for technical feasibility",
                     "reputable media plus social/video signals for attention tracking only",
                 ],
-                "search_queries": [
-                    short_query,  # 首条短查询保底召回（原先这里是长模板，实测零命中）
-                    f'{country} "{query}" official government project owner developer',
-                    f'{country} "{query}" tender procurement EPC contractor',
-                    f'{country} customs HS code tariff import documents "{query}"',
-                    f'{country} investment promotion "{query}" investor developer official',
-                    f'{country} "{query}" feasibility study EIA ministry akimat',
-                    f'{country} "{query}" YouTube TikTok Douyin Telegram forum public attention',
-                ],
+                "search_queries": [s.text for s in plan],  # 老字段：按 tier 排序的短查询
+                "query_plan": [s.to_dict() for s in plan],  # 新字段：带 intent/tier/target 元数据
                 "evidence_rule": "Government, customs, procurement, regulator, and official company pages are required before outreach or feasibility conclusions.",
             }
         )
@@ -211,6 +268,7 @@ class SynthesizerAgent(BaseAgent):
                 "evidence_plan": evidence.get("required_sources", []),
                 "search_queries": evidence.get("search_queries", []),
                 "rss_query": evidence.get("rss_query", ""),
+                "query_plan": evidence.get("query_plan", []),
                 "collection": {
                     "status": collection.get("status", "not_configured"),
                     "item_count": collection.get("item_count", 0),
@@ -219,6 +277,7 @@ class SynthesizerAgent(BaseAgent):
                     "fallback_log": collection.get("fallback_log", []),
                     # 透传采集预算，便于线上确认重试/并发/超时上限确实生效
                     "collection_budget": collection.get("collection_budget", {}),
+                    "executed_queries": collection.get("executed_queries", []),
                 },
                 "risk_gate": risk,
                 "team_next_steps": [

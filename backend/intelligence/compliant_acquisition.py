@@ -46,7 +46,14 @@ class CompliantCollectorAgent:
     async def execute_async(self, input_data: dict[str, Any], org_id: str) -> dict[str, Any]:
         del org_id
         evidence = input_data.get("prev_task_3", {}) or {}
-        queries: list[str] = evidence.get("search_queries") or []
+        # 新 planner 产出结构化 query_plan（按 tier+意图排序）；老 planner 只有
+        # search_queries 字符串列表。两者都支持，避免灰度期数据不兼容。
+        query_plan = evidence.get("query_plan") or []
+        if query_plan:
+            ranked = sorted(query_plan, key=lambda s: int(s.get("tier", 99)))
+            queries = [str(s.get("text") or "") for s in ranked if s.get("text")]
+        else:
+            queries = list(evidence.get("search_queries") or [])
         if not queries:
             queries = [str(input_data.get("query") or "")]
         queries = queries[:self.max_queries]
@@ -56,6 +63,11 @@ class CompliantCollectorAgent:
         # planner 产出的 rss_query 是短查询；RSS 层只做关键词匹配，用它而非长模板。
         # 老 planner 没有该字段时退化为逐条 query（RSS token 匹配仍能处理）。
         rss_query = str(evidence.get("rss_query") or "").strip()
+        if not rss_query and query_plan:
+            # 兜底：query_plan 存在但缺 rss_query 时，取 tier=0 的 anchor。
+            anchors = [s for s in query_plan if int(s.get("tier", 99)) == 0]
+            if anchors:
+                rss_query = str(anchors[0].get("text") or "").strip()
         # 真实环境只有 planner 的短查询有召回（长模板查询在 RSS 上是零命中）。
         # short_query_only 下只跑这一条，把预算留给单查询的完整降级链。
         if rss_query and self.budget.get("short_query_only", False):
@@ -126,6 +138,7 @@ class CompliantCollectorAgent:
                 "max_concurrency": self.max_concurrency,
                 "query_timeout_seconds": self.query_timeout,
             },
+            "executed_queries": queries,   # 实际执行的查询（便于线上核对 tier 分配）
             "required_sources": evidence.get("required_sources", []),
             "audit_hint": "Provenance attached; Judge must reject items without source_tier/robots_decision/fetched_at.",
         }
