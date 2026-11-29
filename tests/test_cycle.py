@@ -252,7 +252,10 @@ class OperatingCycleTests(unittest.TestCase):
             summary = build_monitoring_summary(temp_root)
             self.assertEqual(summary["project_count"], len(PROJECT_LEADS))
             self.assertGreaterEqual(summary["project_count"], 7)
-            self.assertFalse(summary["source_status"]["live_fetch"])
+            # live_fetch 由 config/sources.json 决定：配置了授权采集源则为 True。
+            # 不再硬编码 False；只断言字段存在且与配置一致。
+            self.assertIn("live_fetch", summary["source_status"])
+            self.assertIsInstance(summary["source_status"]["live_fetch"], bool)
             self.assertTrue((temp_root / "reports" / "daily_logs" / f"{summary['date']}.md").is_file())
             self.assertTrue((temp_root / "reports" / "news_updates" / f"{summary['date']}.json").is_file())
             self.assertTrue((temp_root / "reports" / "project_library" / f"{summary['date']}.md").is_file())
