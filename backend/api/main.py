@@ -105,9 +105,10 @@ config = {
 }
 
 # /v1/query 端到端预算：超过即返回 504，避免慢采集把请求挂到网关超时。
-# 采集侧已有 GDELT 重试上限(2) + collector 并发(3) + 单查询超时(20s)，
-# 这里的整体上限取 60s 足以覆盖两批并发查询与后续 team response。
-QUERY_TIMEOUT_SECONDS = float(os.getenv("GI_QUERY_TIMEOUT_SECONDS", "60"))
+# 采集侧：GDELT api_retries=1 + collector 并发(3) + 单查询超时(30s)。
+# 多查询灰度下 3 条查询共用 GDELT 5s 间隔限流，最慢一条约 35-40s，
+# 因此整体上限取 90s；保持 60s 会在 RSS 降级返回前提前 504。
+QUERY_TIMEOUT_SECONDS = float(os.getenv("GI_QUERY_TIMEOUT_SECONDS", "90"))
 TEAM_RESPONSE_TIMEOUT_SECONDS = float(os.getenv("GI_TEAM_RESPONSE_TIMEOUT_SECONDS", "30"))
 
 agent_pool = AgentPool()

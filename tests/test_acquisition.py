@@ -357,8 +357,12 @@ class QueryPlanStrategyTests(unittest.TestCase):
         self.assertTrue(all(rq == "C port" for _, rq in captured),
                         "RSS 层始终使用 anchor，不受多查询影响")
 
-    def test_short_query_only_default_keeps_single_anchor(self):
-        """默认开关下即便给了 query_plan 也只跑 anchor——零风险落地的前提。"""
+    def test_short_query_only_switch_keeps_single_anchor(self):
+        """开关打开时即便给了 query_plan 也只跑 anchor——回退到安全模式的保障。
+
+        显式设置开关，不依赖 config 默认值：灰度期默认值为 false，但开关
+        本身的语义必须始终成立，否则失去一键回退能力。
+        """
         import asyncio
         import backend.intelligence.compliant_acquisition as ca
 
@@ -372,6 +376,7 @@ class QueryPlanStrategyTests(unittest.TestCase):
                 return []
 
         agent = ca.CompliantCollectorAgent()
+        agent.budget = {**agent.budget, "short_query_only": True}
         old = ca.build_resolver
         ca.build_resolver = lambda cfg: FakeResolver()
         try:
@@ -492,6 +497,7 @@ class RssQueryPassthroughTests(unittest.TestCase):
 
         agent = ca.CompliantCollectorAgent()
         agent.max_queries = 2
+        agent.budget = {**agent.budget, "short_query_only": True}  # 显式开，不依赖配置默认值
         captured = []
 
         class FakeResolver:

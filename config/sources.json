@@ -21,11 +21,11 @@
     "backoff_cap_seconds": 8.0
   },
   "collection": {
-    "max_queries": 6,
+    "max_queries": 3,
     "max_concurrency": 3,
     "query_timeout_seconds": 30.0,
     "api_retries": 1,
-    "short_query_only": true
+    "short_query_only": false
   },
   "http": {
     "timeout_seconds": 6.0
