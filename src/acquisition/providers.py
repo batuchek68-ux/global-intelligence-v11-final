@@ -194,13 +194,17 @@ class RssProvider:
         items: list[RawItem] = [i for batch in batches for i in batch]
         if query:
             terms = self._query_terms(query)
-            # 关键词 OR 命中：只要标题/摘要包含任一实词即召回。
+            # 关键词 OR 命中：只要标题/摘要包含任一实词即召回（保召回量）。
             # 空 terms（全是停用词）时不置空结果，避免误杀。
             if terms:
-                items = [
-                    i for i in items
-                    if any(t in (i.title + " " + i.summary).lower() for t in terms)
-                ]
+                def _hits(item: RawItem) -> int:
+                    text = (item.title + " " + item.summary).lower()
+                    return sum(1 for t in terms if t in text)
+                items = [i for i in items if _hits(i) > 0]
+                # 不改变召回集合，只调序：多词命中的排前面。
+                # 单命中往往只是国家名（如 astanatimes 的泛哈萨克新闻），沉到列表尾部，
+                # 让下游（简报 watchlist、证据列表）优先看到真正相关的条目。
+                items.sort(key=_hits, reverse=True)
         return items
 
     @classmethod

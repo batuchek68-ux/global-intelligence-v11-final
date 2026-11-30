@@ -31,6 +31,7 @@ from backend.services.intelligence_center_service import (
     generate_intelligence_brief,
     read_keyword_bank,
 )
+from backend.intelligence.brief_bridge import run_pipeline_sync as run_intelligence_brief_pipeline
 from backend.services.industry_war_room_service import build_industry_war_room
 from backend.services.knowledge_benchmark_service import (
     build_industry_knowledge_base,
@@ -241,6 +242,39 @@ async def intelligence_brief(request: Request) -> dict[str, Any]:
     industries = body.get("industries") or body.get("industry") or ["infrastructure", "mining", "logistics", "energy"]
     items = body.get("items") if isinstance(body.get("items"), list) else []
     return await offload(generate_intelligence_brief, topics, countries, industries, items)
+
+
+@app.post("/v1/intelligence/brief/run")
+async def intelligence_brief_run(request: Request) -> dict[str, Any]:
+    """采集链路 → 智慧情报系统：真实采集后直接生成情报日简报。
+
+    复用 /v1/query 同款采集预算（planner query_plan + collector 并发/超时），
+    条目经 provenance 硬校验后才进入简报；超时行为与 /v1/query 一致。
+    """
+    _require_core_allowed()
+    body = await _json_body(request)
+    query = str(body.get("query") or body.get("q") or "").strip()
+    if not query:
+        raise HTTPException(status_code=400, detail="query is required")
+    topics = body.get("topics") or body.get("topic") or query
+    countries = body.get("countries") or body.get("country") or ["Kazakhstan", "Central Asia"]
+    industries = body.get("industries") or body.get("industry") or ["infrastructure", "mining", "logistics", "energy"]
+    try:
+        return await asyncio.wait_for(
+            offload(
+                run_intelligence_brief_pipeline,
+                query,
+                topics=topics,
+                countries=countries,
+                industries=industries,
+            ),
+            timeout=QUERY_TIMEOUT_SECONDS,
+        )
+    except asyncio.TimeoutError:
+        raise HTTPException(
+            status_code=504,
+            detail=f"情报简报采集超时（>{QUERY_TIMEOUT_SECONDS}s）；请检查采集预算与 RSS 源可达性",
+        )
 
 
 @app.post("/v1/war-room/build")

@@ -307,6 +307,20 @@ def generate_intelligence_brief(
     if watchlist:
         for item in watchlist[:10]:
             lines.append(f"- {item.get('title', 'Untitled')} | score={item['score']['overall_score']} | {item.get('url', '')}")
+    elif items:
+        # 有真实采集证据但均未过 watchlist 门槛（6 维平均 >=50）：如实列出证据清单，
+        # 不显示误导性的 "No evidence items attached yet"。
+        # 排序：查询相关性（命中实词数）优先，其次综合评分；无 relevance 字段的
+        # 条目（外部调用方直接传 items）退化为纯评分排序。
+        scored_items = sorted(
+            (dict(item, score=score_intelligence_item(item)) for item in items),
+            key=lambda row: (-int(row.get("relevance") or 0), -row["score"]["overall_score"]),
+        )
+        lines.append(f"### Collected evidence ({len(items)} items, below watchlist threshold)")
+        for item in scored_items[:10]:
+            rel = item.get("relevance")
+            rel_part = f" | rel={rel}" if rel is not None else ""
+            lines.append(f"- {item.get('title', 'Untitled')} | score={item['score']['overall_score']}{rel_part} | {item.get('url', '')}")
     else:
         lines.append("- No evidence items attached yet. Use generated search URLs to collect sources.")
     lines.extend(

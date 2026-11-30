@@ -113,6 +113,26 @@ class ProviderTests(unittest.TestCase):
         self.assertEqual(items[0].source_tier, SourceTier.RSS)
         self.assertEqual(items[0].extra["license"], "public-rss")
 
+    def test_rss_orders_multi_term_hits_first(self):
+        """相关性调序：多词命中的排前面，只命中国家名的泛新闻沉底（召回集合不变）。"""
+        atom = """<feed xmlns="http://www.w3.org/2005/Atom">
+          <entry><title>Kazakhstan cinema milestone</title><link href="https://a.com/1"/>
+            <summary>Entertainment</summary></entry>
+          <entry><title>Mining machinery expo</title><link href="https://a.com/2"/>
+            <summary>Kazakhstan mining machinery dealers gather</summary></entry>
+          <entry><title>Kazakhstan mining outlook</title><link href="https://a.com/3"/>
+            <summary>Mining sector review</summary></entry>
+        </feed>"""
+        fetch = fake_fetch({"https://astanatimes.com/feed/atom": (200, atom, {})})
+        p = RssProvider(fetch, lambda k, i: 0.0,
+                        [{"id": "astanatimes", "url": "https://astanatimes.com/feed/atom"}])
+        items = p.search("Kazakhstan mining machinery")
+        self.assertEqual(len(items), 3)  # 召回集合不变：OR 命中全部保留
+        # 2 词命中（mining+machinery）→ 1 词命中 mining → 1 词命中 kazakhstan
+        self.assertEqual(items[0].url, "https://a.com/2")
+        self.assertEqual(items[1].url, "https://a.com/3")
+        self.assertEqual(items[2].url, "https://a.com/1")
+
 
 class ResolverTests(unittest.TestCase):
     def test_api_failure_falls_back_to_rss(self):

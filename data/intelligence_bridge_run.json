@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "query": "Kazakhstan mining machinery",
+  "executed_queries": [
+    "Kazakhstan mining machinery",
+    "(Kazakhstan) AND (tender OR procurement OR \"request for proposal\" OR EPC)",
+    "(Kazakhstan) AND (customs OR tariff OR \"HS code\" OR \"import document\")"
+  ],
+  "collection_budget": {
+    "max_queries": 3,
+    "max_concurrency": 3,
+    "query_timeout_seconds": 30.0
+  },
+  "collection": {
+    "raw_count": 10,
+    "provenance_accepted": 10,
+    "provenance_rejected": 0,
+    "brief_items": 10,
+    "robots_denied": 0
+  },
+  "dropped": [],
+  "provenance_rejected_samples": [],
+  "brief_path": "C:\\Users\\Surface\\WorkBuddy\\2026-11-27-05-25-20\\integration\\validation\\backend\\reports\\intelligence_briefs\\2026-11-30.md",
+  "brief_generated_by": "rules",
+  "watchlist_size": 0,
+  "audit_hint": "Brief is an internal draft; external sending stays blocked by intelligence rules.",
+  "wall_seconds": 38.4,
+  "validated_query": "Kazakhstan mining machinery"
+}
