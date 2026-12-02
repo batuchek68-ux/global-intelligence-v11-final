@@ -1,6 +1,6 @@
 # Daily Intelligence Brief: Demo Port Logistics Modernization
 
-Generated: 2026-12-01T03:10:55+00:00
+Generated: 2026-12-02T03:33:40+00:00
 
 ## Focus
 
