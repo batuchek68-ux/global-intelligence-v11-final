@@ -1,8 +1,8 @@
 {
   "ok": true,
-  "created_at": "2026-12-04T08:09:51.335104+00:00",
+  "created_at": "2026-12-04T21:12:06.884078+00:00",
   "repository": "batuchek68-ux/global-intelligence-v11-final",
-  "run_id": "47294902039",
+  "run_id": "47426011485",
   "command_model": {
     "github": "cloud AI headquarters",
     "codex": "24h autonomous executive",
@@ -31,7 +31,7 @@
     "team_responses": 632,
     "latest_team_response_score": 99,
     "war_rooms": 316,
-    "war_room_execution_queues": 2052,
+    "war_room_execution_queues": 2051,
     "latest_war_room_queue_tasks": 32,
     "latest_war_room_queue_blocked": 10,
     "latest_war_room_score": 99,
@@ -325,12 +325,12 @@
     {
       "name": "v11_war_room_execution:queue_tracks_work",
       "ok": true,
-      "evidence": "queues=2052, reports=2052, mode=war_room_execution_queue, tasks=32, open=22, blocked=10, approval=13"
+      "evidence": "queues=2051, reports=2051, mode=war_room_execution_queue, tasks=32, open=22, blocked=10, approval=13"
     },
     {
       "name": "v11_mission_control:operating_brief",
       "ok": true,
-      "evidence": "status=human_review_required, benchmark=50, customs=True, evidence=4, boards=3614, responses=632, war_rooms=316, queues=2052, queue_tasks=32, war_score=99, search_gate=lead_only, promotion_gate=draft_promotion_ready"
+      "evidence": "status=human_review_required, benchmark=50, customs=True, evidence=4, boards=3614, responses=632, war_rooms=316, queues=2051, queue_tasks=32, war_score=99, search_gate=lead_only, promotion_gate=draft_promotion_ready"
     }
   ]
 }
