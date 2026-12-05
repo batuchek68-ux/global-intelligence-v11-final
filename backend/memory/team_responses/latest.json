@@ -1,7 +1,7 @@
 {
   "ok": true,
   "id": "b6a9f5b9f2196598",
-  "created_at": "2026-12-05T08:26:32.710549+00:00",
+  "created_at": "2026-12-05T20:54:10.570221+00:00",
   "question": "Daily v11 international engineering trade, research intelligence, investment promotion, video, customs, and project execution operating package",
   "country": "Indonesia",
   "industries": [
@@ -311,7 +311,7 @@
     },
     "tasks": [
       {
-        "id": "9ada73f664860159-trade",
+        "id": "806ee5aaa8a051c0-trade",
         "role": "trade_lead",
         "role_label": "International trade lead",
         "title": "Verify customs, HS/tariff, payment terms, Incoterms, and logistics route.",
@@ -326,7 +326,7 @@
         "output": "internal_draft"
       },
       {
-        "id": "9ada73f664860159-research",
+        "id": "806ee5aaa8a051c0-research",
         "role": "research_analyst",
         "role_label": "Research intelligence analyst",
         "title": "Collect government, procurement, academic, and library evidence; grade each source.",
@@ -341,7 +341,7 @@
         "output": "internal_draft"
       },
       {
-        "id": "9ada73f664860159-investment",
+        "id": "806ee5aaa8a051c0-investment",
         "role": "investment_promotion_lead",
         "role_label": "Investment promotion lead",
         "title": "Map owner, developer, investor candidates, incentive policy, and project packaging gaps.",
@@ -355,7 +355,7 @@
         "output": "internal_draft"
       },
       {
-        "id": "9ada73f664860159-video",
+        "id": "806ee5aaa8a051c0-video",
         "role": "video_media_producer",
         "role_label": "Video and media producer",
         "title": "Draft country-style video concept based on verified facts and comparable platform examples.",
@@ -369,7 +369,7 @@
         "output": "internal_draft"
       },
       {
-        "id": "9ada73f664860159-pm",
+        "id": "806ee5aaa8a051c0-pm",
         "role": "project_manager",
         "role_label": "Project execution manager",
         "title": "Prepare meeting agenda, owner decision queue, deadlines, and next internal follow-up.",
@@ -384,7 +384,7 @@
         "output": "internal_draft"
       },
       {
-        "id": "9ada73f664860159-risk",
+        "id": "806ee5aaa8a051c0-risk",
         "role": "risk_approval_officer",
         "role_label": "Risk and approval officer",
         "title": "Keep formal outreach, quotation, payment, contract, and public publishing blocked until approval.",
@@ -402,7 +402,7 @@
   },
   "quality_score": {
     "ok": true,
-    "created_at": "2026-12-05T08:26:32.710547+00:00",
+    "created_at": "2026-12-05T20:54:10.570219+00:00",
     "overall_score": 99,
     "verdict": "excellent",
     "dimensions": {
