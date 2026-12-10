@@ -1,12 +1,12 @@
 {
-  "created_at": "2026-12-10T03:39:45+00:00",
+  "created_at": "2026-12-10T23:31:58+00:00",
   "project_count": 2,
   "case_count": 2,
   "approval_count": 1,
   "major_matter_count": 1,
   "resolved_major_matter_count": 0,
   "monitoring": {
-    "generated_at": "2026-12-10T03:39:45+00:00",
+    "generated_at": "2026-12-10T23:31:58+00:00",
     "date": "2026-12-10",
     "draft_notice": "DRAFT - Not approved for sending",
     "source_status": {
@@ -222,8 +222,8 @@
     "war_room": {
       "latest_path": "/home/runner/work/global-intelligence-v11-final/global-intelligence-v11-final/backend/memory/war_room/f8065d64f83e41a0.json",
       "report_path": "/home/runner/work/global-intelligence-v11-final/global-intelligence-v11-final/backend/reports/war_room/f8065d64f83e41a0.md",
-      "execution_queue_path": "/home/runner/work/global-intelligence-v11-final/global-intelligence-v11-final/backend/memory/war_room_execution/794cfd092236812e.json",
-      "execution_queue_report_path": "/home/runner/work/global-intelligence-v11-final/global-intelligence-v11-final/backend/reports/war_room_execution/794cfd092236812e.md",
+      "execution_queue_path": "/home/runner/work/global-intelligence-v11-final/global-intelligence-v11-final/backend/memory/war_room_execution/0e1e0861395d47f0.json",
+      "execution_queue_report_path": "/home/runner/work/global-intelligence-v11-final/global-intelligence-v11-final/backend/reports/war_room_execution/0e1e0861395d47f0.md",
       "execution_queue_tasks": 32,
       "execution_queue_blocked": 10,
       "overall_score": 99,
@@ -241,7 +241,7 @@
   },
   "cases": [
     {
-      "created_at": "2026-12-10T03:39:45+00:00",
+      "created_at": "2026-12-10T23:31:58+00:00",
       "project": {
         "path": "/home/runner/work/global-intelligence-v11-final/global-intelligence-v11-final/backend/projects/active/demo-port-logistics.md",
         "title": "Demo Port Logistics Modernization",
@@ -281,7 +281,7 @@
       "video_path": "/home/runner/work/global-intelligence-v11-final/global-intelligence-v11-final/backend/media/drafts/demo-port-logistics-modernization.md",
       "outbox_path": "/home/runner/work/global-intelligence-v11-final/global-intelligence-v11-final/backend/comm/outbox/demo-port-logistics-modernization.json",
       "classification": {
-        "created_at": "2026-12-10T03:39:45+00:00",
+        "created_at": "2026-12-10T23:31:58+00:00",
         "project": "Demo Port Logistics Modernization",
         "mode": "human_decision_required",
         "is_major_matter": true,
@@ -308,7 +308,7 @@
         }
       },
       "business_flow": {
-        "created_at": "2026-12-10T03:39:45+00:00",
+        "created_at": "2026-12-10T23:31:58+00:00",
         "project": "Demo Port Logistics Modernization",
         "real_work_coverage": {
           "international_trade": [
@@ -380,7 +380,7 @@
       "evidence_dossier_id": "8292910b19c4dd94",
       "team_execution_package_id": "c64fe893deddda22",
       "execution": {
-        "created_at": "2026-12-10T03:39:45+00:00",
+        "created_at": "2026-12-10T23:31:58+00:00",
         "project": "Demo Port Logistics Modernization",
         "mode": "human_decision_required",
         "status": "waiting_for_owner",
@@ -422,11 +422,11 @@
         "created": false,
         "reason": "approval already waiting"
       },
-      "action_board_id": "fa971a4b25f21499",
-      "action_board_path": "/home/runner/work/global-intelligence-v11-final/global-intelligence-v11-final/backend/reports/action_boards/fa971a4b25f21499.md"
+      "action_board_id": "44a288ea99199c7a",
+      "action_board_path": "/home/runner/work/global-intelligence-v11-final/global-intelligence-v11-final/backend/reports/action_boards/44a288ea99199c7a.md"
     },
     {
-      "created_at": "2026-12-10T03:39:45+00:00",
+      "created_at": "2026-12-10T23:31:58+00:00",
       "project": {
         "path": "/home/runner/work/global-intelligence-v11-final/global-intelligence-v11-final/backend/projects/active/internal-brief-library.md",
         "title": "Internal Brief Library Cleanup",
@@ -457,7 +457,7 @@
       "video_path": "/home/runner/work/global-intelligence-v11-final/global-intelligence-v11-final/backend/media/drafts/internal-brief-library-cleanup.md",
       "outbox_path": null,
       "classification": {
-        "created_at": "2026-12-10T03:39:45+00:00",
+        "created_at": "2026-12-10T23:31:58+00:00",
         "project": "Internal Brief Library Cleanup",
         "mode": "autonomous_execution",
         "is_major_matter": false,
@@ -484,7 +484,7 @@
         }
       },
       "business_flow": {
-        "created_at": "2026-12-10T03:39:45+00:00",
+        "created_at": "2026-12-10T23:31:58+00:00",
         "project": "Internal Brief Library Cleanup",
         "real_work_coverage": {
           "international_trade": [
@@ -556,7 +556,7 @@
       "evidence_dossier_id": "45c6eabe5fc2ba53",
       "team_execution_package_id": "34b3ae73f65d4d44",
       "execution": {
-        "created_at": "2026-12-10T03:39:45+00:00",
+        "created_at": "2026-12-10T23:31:58+00:00",
         "project": "Internal Brief Library Cleanup",
         "mode": "autonomous_execution",
         "status": "autonomous_executed",
@@ -597,8 +597,8 @@
         "created": false,
         "reason": "approval not needed"
       },
-      "action_board_id": "a42cc11f1e936821",
-      "action_board_path": "/home/runner/work/global-intelligence-v11-final/global-intelligence-v11-final/backend/reports/action_boards/a42cc11f1e936821.md"
+      "action_board_id": "34588eb0d0d246a0",
+      "action_board_path": "/home/runner/work/global-intelligence-v11-final/global-intelligence-v11-final/backend/reports/action_boards/34588eb0d0d246a0.md"
     }
   ]
 }
