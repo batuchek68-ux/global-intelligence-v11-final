@@ -3,7 +3,7 @@
 DRAFT - internal operating brief, not approved for external sending
 
 - Status: human_review_required
-- Created: 2026-12-15T14:25:48.677147+00:00
+- Created: 2026-12-16T08:50:21.190477+00:00
 - Mission: vertical industry intelligence brain plus verified search plus project execution system
 
 ## Command Center
