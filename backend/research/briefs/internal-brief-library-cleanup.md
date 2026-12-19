@@ -1,6 +1,6 @@
 # Daily Intelligence Brief: Internal Brief Library Cleanup
 
-Generated: 2026-12-19T05:44:23+00:00
+Generated: 2026-12-19T12:46:35+00:00
 
 ## Focus
 
