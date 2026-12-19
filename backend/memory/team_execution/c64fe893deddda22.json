@@ -1,7 +1,7 @@
 {
   "ok": true,
   "id": "c64fe893deddda22",
-  "created_at": "2026-12-19T12:46:35.767192+00:00",
+  "created_at": "2026-12-19T21:41:52.703846+00:00",
   "objective": "Demo Port Logistics Modernization international engineering trade and intelligence execution",
   "country": "Indonesia",
   "industries": [
@@ -4312,7 +4312,7 @@
   },
   "answer_quality_model": {
     "ok": true,
-    "created_at": "2026-12-19T12:46:35.767185+00:00",
+    "created_at": "2026-12-19T21:41:52.703841+00:00",
     "overall_score": 61,
     "verdict": "needs_improvement",
     "dimensions": {
