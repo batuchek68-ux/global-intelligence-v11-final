@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "created_at": "2026-12-22T23:32:51.165689+00:00",
+  "created_at": "2026-12-23T06:32:18.787055+00:00",
   "question": "如何确认进口设备海关信息？",
   "ranked": [
     {
@@ -17,7 +17,7 @@
   "scores": {
     "v11": {
       "ok": true,
-      "created_at": "2026-12-22T23:32:51.165645+00:00",
+      "created_at": "2026-12-23T06:32:18.786985+00:00",
       "overall_score": 78,
       "verdict": "usable",
       "dimensions": {
@@ -75,7 +75,7 @@
     },
     "generic": {
       "ok": true,
-      "created_at": "2026-12-22T23:32:51.165660+00:00",
+      "created_at": "2026-12-23T06:32:18.787007+00:00",
       "overall_score": 42,
       "verdict": "needs_improvement",
       "dimensions": {
