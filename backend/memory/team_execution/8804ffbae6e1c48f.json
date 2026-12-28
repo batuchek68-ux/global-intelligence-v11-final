@@ -1,7 +1,7 @@
 {
   "ok": true,
   "id": "8804ffbae6e1c48f",
-  "created_at": "2026-12-27T22:39:22.188012+00:00",
+  "created_at": "2026-12-28T07:22:55.691201+00:00",
   "objective": "Kazakhstan EPC customs investment promotion video execution",
   "country": "Kazakhstan",
   "industries": [
@@ -4214,7 +4214,7 @@
   },
   "answer_quality_model": {
     "ok": true,
-    "created_at": "2026-12-27T22:39:22.188007+00:00",
+    "created_at": "2026-12-28T07:22:55.691196+00:00",
     "overall_score": 64,
     "verdict": "needs_improvement",
     "dimensions": {
