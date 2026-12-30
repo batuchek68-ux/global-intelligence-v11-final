@@ -1,9 +1,9 @@
 {
   "ok": true,
-  "id": "bb07889f5c662fce",
-  "created_at": "2026-12-29T20:29:10.545150+00:00",
+  "id": "dd49317c960daf3b",
+  "created_at": "2026-12-30T07:17:14.139689+00:00",
   "mode": "war_room_execution_queue",
-  "war_room_id": "1b67f8fd40199f28",
+  "war_room_id": "5902997a1c961613",
   "objective": "Daily v11 international engineering trade, research intelligence, investment promotion, video, customs, and project execution operating package",
   "country": "Indonesia",
   "summary": {
@@ -15,7 +15,7 @@
   },
   "tasks": [
     {
-      "id": "bb07889f5c662fce-01",
+      "id": "dd49317c960daf3b-01",
       "role": "research_analyst",
       "task": "Run and record source evidence for query: Daily v11 international engineering trade, research intelligence, investment promotion, video, customs, and project execution operating package Central Asia official government site:gov.kz",
       "source": "search_confirmation.government_confirmation",
@@ -33,7 +33,7 @@
       "output": "evidence_record"
     },
     {
-      "id": "bb07889f5c662fce-02",
+      "id": "dd49317c960daf3b-02",
       "role": "research_analyst",
       "task": "Run and record source evidence for query: Daily v11 international engineering trade, research intelligence, investment promotion, video, customs, and project execution operating package Central Asia official government site:gov.uz",
       "source": "search_confirmation.government_confirmation",
@@ -51,7 +51,7 @@
       "output": "evidence_record"
     },
     {
-      "id": "bb07889f5c662fce-03",
+      "id": "dd49317c960daf3b-03",
       "role": "research_analyst",
       "task": "Run and record source evidence for query: Daily v11 international engineering trade, research intelligence, investment promotion, video, customs, and project execution operating package Central Asia official government site:gov.kg",
       "source": "search_confirmation.government_confirmation",
@@ -69,7 +69,7 @@
       "output": "evidence_record"
     },
     {
-      "id": "bb07889f5c662fce-04",
+      "id": "dd49317c960daf3b-04",
       "role": "research_analyst",
       "task": "Run and record source evidence for query: Daily v11 international engineering trade, research intelligence, investment promotion, video, customs, and project execution operating package Central Asia official government site:tajinvest.tj",
       "source": "search_confirmation.government_confirmation",
@@ -87,7 +87,7 @@
       "output": "evidence_record"
     },
     {
-      "id": "bb07889f5c662fce-05",
+      "id": "dd49317c960daf3b-05",
       "role": "research_analyst",
       "task": "Run and record source evidence for query: Daily v11 international engineering trade, research intelligence, investment promotion, video, customs, and project execution operating package Central Asia ministry site:gov.kz",
       "source": "search_confirmation.government_confirmation",
@@ -105,7 +105,7 @@
       "output": "evidence_record"
     },
     {
-      "id": "bb07889f5c662fce-06",
+      "id": "dd49317c960daf3b-06",
       "role": "research_analyst",
       "task": "Run and record source evidence for query: Daily v11 international engineering trade, research intelligence, investment promotion, video, customs, and project execution operating package Central Asia ministry site:gov.uz",
       "source": "search_confirmation.government_confirmation",
@@ -123,7 +123,7 @@
       "output": "evidence_record"
     },
     {
-      "id": "bb07889f5c662fce-07",
+      "id": "dd49317c960daf3b-07",
       "role": "research_analyst",
       "task": "Run and record source evidence for query: Daily v11 international engineering trade, research intelligence, investment promotion, video, customs, and project execution operating package Central Asia ministry site:gov.kg",
       "source": "search_confirmation.government_confirmation",
@@ -141,7 +141,7 @@
       "output": "evidence_record"
     },
     {
-      "id": "bb07889f5c662fce-08",
+      "id": "dd49317c960daf3b-08",
       "role": "research_analyst",
       "task": "Run and record source evidence for query: Daily v11 international engineering trade, research intelligence, investment promotion, video, customs, and project execution operating package Central Asia ministry site:tajinvest.tj",
       "source": "search_confirmation.government_confirmation",
@@ -159,7 +159,7 @@
       "output": "evidence_record"
     },
     {
-      "id": "bb07889f5c662fce-09",
+      "id": "dd49317c960daf3b-09",
       "role": "risk_approval_officer",
       "task": "Upgrade evidence from lead-only or partial support to official confirmation before project confirmation.",
       "source": "evidence.verification_status",
@@ -186,7 +186,7 @@
       "output": "evidence_gap_report"
     },
     {
-      "id": "bb07889f5c662fce-10",
+      "id": "dd49317c960daf3b-10",
       "role": "project_manager",
       "task": "Open official government and procurement search URLs from the highest priority plan.",
       "source": "project_execution.next_actions",
@@ -213,7 +213,7 @@
       "output": "project_followup_item"
     },
     {
-      "id": "bb07889f5c662fce-11",
+      "id": "dd49317c960daf3b-11",
       "role": "project_manager",
       "task": "Attach official evidence with title, URL, snippet, source_type, and source date.",
       "source": "project_execution.next_actions",
@@ -240,7 +240,7 @@
       "output": "project_followup_item"
     },
     {
-      "id": "bb07889f5c662fce-12",
+      "id": "dd49317c960daf3b-12",
       "role": "project_manager",
       "task": "Confirm project owner, developer, responsible office/person, tender status, and customs impact.",
       "source": "project_execution.next_actions",
@@ -267,7 +267,7 @@
       "output": "project_followup_item"
     },
     {
-      "id": "bb07889f5c662fce-13",
+      "id": "dd49317c960daf3b-13",
       "role": "project_manager",
       "task": "Use the action board for team task assignment.",
       "source": "project_execution.next_actions",
@@ -294,7 +294,7 @@
       "output": "project_followup_item"
     },
     {
-      "id": "bb07889f5c662fce-14",
+      "id": "dd49317c960daf3b-14",
       "role": "project_manager",
       "task": "Request human approval before any external message or publication.",
       "source": "project_execution.next_actions",
@@ -321,7 +321,7 @@
       "output": "project_followup_item"
     },
     {
-      "id": "bb07889f5c662fce-15",
+      "id": "dd49317c960daf3b-15",
       "role": "trade_lead",
       "task": "收集海关官网、官方税则、清关文件、银行付款条件证据，并形成可执行 checklist。",
       "source": "team.roles.next_step",
@@ -337,7 +337,7 @@
       "output": "role_work_product"
     },
     {
-      "id": "bb07889f5c662fce-16",
+      "id": "dd49317c960daf3b-16",
       "role": "research_analyst",
       "task": "把证据分为政府/采购/企业/媒体/社交五级，记录 citation、URL、source date、relevance note。",
       "source": "team.roles.next_step",
@@ -353,7 +353,7 @@
       "output": "role_work_product"
     },
     {
-      "id": "bb07889f5c662fce-17",
+      "id": "dd49317c960daf3b-17",
       "role": "investment_promotion_lead",
       "task": "建立 owner/developer/investor/government authority 四类名单，并标注 evidence level。",
       "source": "team.roles.next_step",
@@ -369,7 +369,7 @@
       "output": "role_work_product"
     },
     {
-      "id": "bb07889f5c662fce-18",
+      "id": "dd49317c960daf3b-18",
       "role": "video_media_producer",
       "task": "生成 60 秒项目机会脚本、风险解释脚本和平台关键词，等待人工审批。",
       "source": "team.roles.next_step",
@@ -385,7 +385,7 @@
       "output": "role_work_product"
     },
     {
-      "id": "bb07889f5c662fce-19",
+      "id": "dd49317c960daf3b-19",
       "role": "project_manager",
       "task": "安排责任人、截止时间、会议议程、decision log 和复盘记录。",
       "source": "team.roles.next_step",
@@ -401,7 +401,7 @@
       "output": "role_work_product"
     },
     {
-      "id": "bb07889f5c662fce-20",
+      "id": "dd49317c960daf3b-20",
       "role": "risk_approval_officer",
       "task": "把高风险事项写入老板收件箱，审批前保持 DRAFT - Not approved for sending。",
       "source": "team.roles.next_step",
@@ -417,7 +417,7 @@
       "output": "role_work_product"
     },
     {
-      "id": "bb07889f5c662fce-21",
+      "id": "dd49317c960daf3b-21",
       "role": "trade_lead",
       "task": "Verify customs, HS/tariff, payment terms, Incoterms, and logistics route.",
       "source": "action_board.tasks",
@@ -434,7 +434,7 @@
       "output": "internal_draft"
     },
     {
-      "id": "bb07889f5c662fce-22",
+      "id": "dd49317c960daf3b-22",
       "role": "research_analyst",
       "task": "Collect government, procurement, academic, and library evidence; grade each source.",
       "source": "action_board.tasks",
@@ -451,7 +451,7 @@
       "output": "internal_draft"
     },
     {
-      "id": "bb07889f5c662fce-23",
+      "id": "dd49317c960daf3b-23",
       "role": "investment_promotion_lead",
       "task": "Map owner, developer, investor candidates, incentive policy, and project packaging gaps.",
       "source": "action_board.tasks",
@@ -477,7 +477,7 @@
       "output": "internal_draft"
     },
     {
-      "id": "bb07889f5c662fce-24",
+      "id": "dd49317c960daf3b-24",
       "role": "video_media_producer",
       "task": "Draft country-style video concept based on verified facts and comparable platform examples.",
       "source": "action_board.tasks",
@@ -503,7 +503,7 @@
       "output": "internal_draft"
     },
     {
-      "id": "bb07889f5c662fce-25",
+      "id": "dd49317c960daf3b-25",
       "role": "project_manager",
       "task": "Prepare meeting agenda, owner decision queue, deadlines, and next internal follow-up.",
       "source": "action_board.tasks",
@@ -520,7 +520,7 @@
       "output": "internal_draft"
     },
     {
-      "id": "bb07889f5c662fce-26",
+      "id": "dd49317c960daf3b-26",
       "role": "risk_approval_officer",
       "task": "Keep formal outreach, quotation, payment, contract, and public publishing blocked until approval.",
       "source": "action_board.tasks",
@@ -547,7 +547,7 @@
       "output": "internal_draft"
     },
     {
-      "id": "bb07889f5c662fce-27",
+      "id": "dd49317c960daf3b-27",
       "role": "video_media_producer",
       "task": "Study platform examples and draft original video angle for YouTube: Indonesia infrastructure Daily v11 international engineering trade, research intelligence, investment promotion, video, customs, and project execution operating package case study short video",
       "source": "video_center.platform_searches",
@@ -576,7 +576,7 @@
       "output": "draft_video_brief"
     },
     {
-      "id": "bb07889f5c662fce-28",
+      "id": "dd49317c960daf3b-28",
       "role": "video_media_producer",
       "task": "Study platform examples and draft original video angle for TikTok: Indonesia infrastructure Daily v11 international engineering trade, research intelligence, investment promotion, video, customs, and project execution operating package case study short video",
       "source": "video_center.platform_searches",
@@ -605,7 +605,7 @@
       "output": "draft_video_brief"
     },
     {
-      "id": "bb07889f5c662fce-29",
+      "id": "dd49317c960daf3b-29",
       "role": "video_media_producer",
       "task": "Study platform examples and draft original video angle for Douyin: Indonesia infrastructure Daily v11 international engineering trade, research intelligence, investment promotion, video, customs, and project execution operating package case study short video",
       "source": "video_center.platform_searches",
@@ -634,7 +634,7 @@
       "output": "draft_video_brief"
     },
     {
-      "id": "bb07889f5c662fce-30",
+      "id": "dd49317c960daf3b-30",
       "role": "video_media_producer",
       "task": "Study platform examples and draft original video angle for Google Video: Indonesia infrastructure Daily v11 international engineering trade, research intelligence, investment promotion, video, customs, and project execution operating package case study short video",
       "source": "video_center.platform_searches",
@@ -663,7 +663,7 @@
       "output": "draft_video_brief"
     },
     {
-      "id": "bb07889f5c662fce-31",
+      "id": "dd49317c960daf3b-31",
       "role": "video_media_producer",
       "task": "Study platform examples and draft original video angle for YouTube: Indonesia infrastructure Daily v11 international engineering trade, research intelligence, investment promotion, video, customs, and project execution operating package project progress short video",
       "source": "video_center.platform_searches",
@@ -692,7 +692,7 @@
       "output": "draft_video_brief"
     },
     {
-      "id": "bb07889f5c662fce-32",
+      "id": "dd49317c960daf3b-32",
       "role": "video_media_producer",
       "task": "Study platform examples and draft original video angle for TikTok: Indonesia infrastructure Daily v11 international engineering trade, research intelligence, investment promotion, video, customs, and project execution operating package project progress short video",
       "source": "video_center.platform_searches",
